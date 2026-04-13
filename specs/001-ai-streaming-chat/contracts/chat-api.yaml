@@ -1,0 +1,135 @@
+openapi: 3.0.3
+info:
+  title: AI Deep Thinking Chat API
+  version: 0.1.0
+servers:
+  - url: /api
+paths:
+  /conversations:
+    get:
+      summary: List conversations for current user
+      responses:
+        '200':
+          description: OK
+    post:
+      summary: Create a new conversation
+      requestBody:
+        required: false
+      responses:
+        '201':
+          description: Created
+  /conversations/{conversationId}:
+    delete:
+      summary: Delete a conversation (idempotent)
+      parameters:
+        - in: path
+          name: conversationId
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Deleted or already deleted
+  /conversations/{conversationId}/messages:
+    get:
+      summary: List messages in a conversation
+      parameters:
+        - in: path
+          name: conversationId
+          required: true
+          schema:
+            type: string
+            format: uuid
+        - in: query
+          name: cursor
+          schema:
+            type: string
+        - in: query
+          name: limit
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+      responses:
+        '200':
+          description: OK
+    post:
+      summary: Send user message and start assistant generation
+      parameters:
+        - in: path
+          name: conversationId
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [content]
+              properties:
+                content:
+                  type: string
+                  minLength: 1
+      responses:
+        '202':
+          description: Accepted
+  /conversations/{conversationId}/stream/{messageId}:
+    get:
+      summary: Stream assistant response via SSE
+      parameters:
+        - in: path
+          name: conversationId
+          required: true
+          schema:
+            type: string
+            format: uuid
+        - in: path
+          name: messageId
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: SSE stream
+          content:
+            text/event-stream:
+              schema:
+                type: string
+                example: |
+                  event: message_start
+                  data: {"messageId":"..."}
+
+                  event: delta
+                  data: {"seq":1,"delta":"你好"}
+
+                  event: delta
+                  data: {"seq":2,"delta":"，我在思考..."}
+
+                  event: message_done
+                  data: {"messageId":"..."}
+  /messages/{messageId}:
+    delete:
+      summary: Delete a single message (idempotent)
+      parameters:
+        - in: path
+          name: messageId
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Deleted or already deleted
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+security:
+  - bearerAuth: []

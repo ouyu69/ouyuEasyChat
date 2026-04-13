@@ -1,50 +1,92 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!--
+Sync Impact Report
+- Version change: N/A (template) -> 1.0.0
+- Modified principles:
+	- [PRINCIPLE_1_NAME] -> I. Code Quality Is a Release Gate
+	- [PRINCIPLE_2_NAME] -> II. Testing Standards Are Non-Negotiable
+	- [PRINCIPLE_3_NAME] -> III. UX Consistency and Visual Constraints
+	- [PRINCIPLE_4_NAME] -> IV. Performance Budgets and Verification
+	- [PRINCIPLE_5_NAME] -> V. Enforced Quality Workflow
+- Added sections:
+	- Implementation Constraints
+	- Delivery and Review Workflow
+- Removed sections:
+	- None
+- Templates requiring updates:
+	- ✅ .specify/templates/plan-template.md
+	- ✅ .specify/templates/spec-template.md
+	- ✅ .specify/templates/tasks-template.md
+	- ✅ .specify/templates/commands/*.md (no files found; no update required)
+- Deferred TODOs:
+	- None
+-->
+
+# My App Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Code Quality Is a Release Gate
+All production code MUST pass linting, static analysis, and peer review before merge.
+Changes MUST keep complexity understandable, avoid dead code, and include clear naming and
+module boundaries. Any temporary workaround MUST have an owner and removal plan in the same PR.
+Rationale: sustained delivery speed depends on readable, maintainable, and reviewable code.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### II. Testing Standards Are Non-Negotiable
+Every feature and bug fix MUST include automated tests that fail before the fix and pass after.
+At minimum, unit tests for core logic and integration tests for user-critical flows MUST be
+present. Flaky tests MUST be fixed or removed before merge. A PR cannot be approved with
+untested acceptance criteria.
+Rationale: testing is the primary control against regressions and hidden behavior changes.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### III. UX Consistency and Visual Constraints
+User flows MUST follow a consistent interaction model, terminology, and component behavior
+across pages and breakpoints. Frontend UI MUST NOT use blue-to-purple gradient themes in
+backgrounds, key surfaces, or brand-defining accents. Design tokens (color, spacing,
+typography, state styles) MUST be reused instead of ad-hoc values.
+Rationale: consistency reduces cognitive load and keeps product identity stable.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### IV. Performance Budgets and Verification
+Each feature MUST define measurable performance budgets before implementation, including
+latency and rendering targets relevant to the scenario. Changes that risk regressions MUST
+include profiling evidence or benchmark results. If a budget is exceeded, mitigation MUST be
+planned and tracked before release.
+Rationale: performance is a product requirement, not a post-release cleanup activity.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### V. Enforced Quality Workflow
+Work items MUST map from specification to plan to tasks with explicit traceability.
+Acceptance criteria MUST be testable and measurable. CI MUST block merges when quality,
+testing, UX consistency, or performance checks fail.
+Rationale: explicit gates turn principles into predictable execution.
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+## Implementation Constraints
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+- UI color governance: prohibit blue-purple gradient combinations for primary UI identity.
+- Accessibility baseline: interactive UI MUST support keyboard navigation and visible focus.
+- Observability baseline: user-critical actions MUST emit actionable logs/telemetry.
+- Documentation baseline: each feature MUST include updated usage notes and validation steps.
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+## Delivery and Review Workflow
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+1. Specify measurable requirements, including UX and performance acceptance criteria.
+2. Plan implementation with constitution checks mapped to concrete gates.
+3. Generate tasks that include code quality, tests, UX consistency checks, and performance
+	 verification tasks.
+4. Implement with continuous local validation.
+5. Review and merge only after all gates pass in CI and reviewer checklist.
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+This constitution overrides conflicting local conventions. Amendments MUST include: (1) scope of
+change, (2) impact on templates/workflow, and (3) migration guidance for in-flight work.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+Versioning policy:
+- MAJOR: removing or redefining a core principle in a backward-incompatible way.
+- MINOR: adding a new principle/section or materially expanding enforcement.
+- PATCH: clarifications and wording refinements without policy change.
+
+Compliance review expectations:
+- Every PR review MUST verify constitution alignment.
+- Plan/spec/tasks artifacts MUST include constitution traceability.
+- Any exception MUST be documented with owner, expiry date, and mitigation.
+
+**Version**: 1.0.0 | **Ratified**: 2026-04-13 | **Last Amended**: 2026-04-13

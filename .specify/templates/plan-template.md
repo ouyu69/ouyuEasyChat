@@ -31,7 +31,17 @@
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-[Gates determined based on constitution file]
+- Code Quality Gate: Linting/static analysis strategy defined; complexity and ownership risks
+  identified for changed modules.
+- Testing Gate: Unit and integration test approach defined for each acceptance criterion;
+  failing-first test plan documented.
+- UX Consistency Gate: Design tokens/component patterns identified; interaction consistency
+  approach documented across target breakpoints.
+- Visual Constraint Gate: Frontend plan explicitly avoids blue-to-purple gradient UI for
+  primary surfaces and key accents.
+- Performance Gate: Feature-specific budgets and validation method (profiling/benchmarks)
+  defined before implementation.
+- Traceability Gate: Requirements map to implementation units and validation tasks.
 
 ## Project Structure
 

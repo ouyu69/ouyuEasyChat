@@ -90,6 +90,19 @@
 - **FR-004**: System MUST [data requirement, e.g., "persist user preferences"]
 - **FR-005**: System MUST [behavior, e.g., "log all security events"]
 
+### Quality and Experience Requirements *(mandatory)*
+
+- **QR-001 (Code Quality)**: Changes MUST satisfy linting and static analysis rules with no
+  unapproved critical violations.
+- **QR-002 (Testing)**: Each acceptance scenario MUST map to automated tests (unit and/or
+  integration) with clear pass/fail criteria.
+- **QR-003 (UX Consistency)**: UI behavior, terminology, and interaction states MUST be
+  consistent across applicable screens and breakpoints.
+- **QR-004 (Visual Constraint)**: Frontend UI MUST NOT use blue-to-purple gradients for
+  primary surfaces or brand-defining accents.
+- **QR-005 (Performance)**: Performance budgets (e.g., latency, render, throughput) MUST be
+  explicitly defined for critical flows.
+
 *Example of marking unclear requirements:*
 
 - **FR-006**: System MUST authenticate users via [NEEDS CLARIFICATION: auth method not specified - email/password, SSO, OAuth?]
@@ -113,6 +126,9 @@
 - **SC-002**: [Measurable metric, e.g., "System handles 1000 concurrent users without degradation"]
 - **SC-003**: [User satisfaction metric, e.g., "90% of users successfully complete primary task on first attempt"]
 - **SC-004**: [Business metric, e.g., "Reduce support tickets related to [X] by 50%"]
+- **SC-005**: [Quality gate metric, e.g., "0 critical lint/static-analysis issues in changed code"]
+- **SC-006**: [Testing gate metric, e.g., "100% of P1 acceptance scenarios covered by automated tests"]
+- **SC-007**: [Performance gate metric, e.g., "P95 response < 300ms for critical API"]
 
 ## Assumptions
 

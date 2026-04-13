@@ -1,0 +1,22 @@
+:root {
+  --bg: #f7f5ef;
+  --panel: #fffdf8;
+  --text: #1f1f1f;
+  --muted: #6f6657;
+  --primary: #0f766e;
+  --danger: #b42318;
+  --border: #e7dece;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: 'Noto Sans SC', 'PingFang SC', sans-serif;
+  color: var(--text);
+  background: radial-gradient(circle at 10% 10%, #f3eee2 0%, #f7f5ef 50%, #f0e9dc 100%);
+}
+
+.app-shell { display: grid; grid-template-columns: 280px 1fr; min-height: 100vh; }
+.panel { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; }
+
+button { cursor: pointer; }
